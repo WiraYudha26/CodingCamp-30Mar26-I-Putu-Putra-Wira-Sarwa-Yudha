@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="app-header">
+      <div>
+        <h1>Expense Tracker</h1>
+        <p class="subtitle">by I Putu Putra Wira Sarwa Yudha with Kiro</p>
+      </div>
+      <button id="theme-toggle" class="icon-btn" title="Toggle dark/light mode">🌙</button>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="cards-row">
+      <div class="card card-balance">
+        <span class="card-label">Total Pengeluaran</span>
+        <p id="balance">Rp 0</p>
+      </div>
+      <div class="card card-count">
+        <span class="card-label">Transaksi</span>
+        <p id="tx-count">0</p>
+      </div>
+    </div>
+
+    <!-- Spending Limit -->
+    <div class="card limit-card">
+      <div class="limit-row">
+        <span class="card-label">Batas Pengeluaran</span>
+        <div class="limit-input-row">
+          <input type="number" id="spending-limit" placeholder="Contoh: 500000" min="0"/>
+          <button id="set-limit-btn" class="small-btn">Set</button>
+        </div>
+      </div>
+      <div id="limit-bar-wrap" class="limit-bar-wrap" style="display:none">
+        <div class="limit-bar-bg">
+          <div id="limit-bar" class="limit-bar"></div>
+        </div>
+        <span id="limit-label" class="limit-label"></span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="card form-card">
+      <form id="transaction-form">
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Nama item" required />
+          <input type="number" id="amount" placeholder="Jumlah (Rp)" required min="1"/>
+        </div>
+        <div class="form-row">
+          <select id="category" required>
+            <option value="">Pilih Kategori</option>
+          </select>
+          <button type="submit">+ Tambah</button>
+        </div>
+      </form>
+      <!-- Add custom category -->
+      <div class="custom-cat-row">
+        <input type="text" id="new-cat-name" placeholder="Kategori baru..." maxlength="20"/>
+        <button id="add-cat-btn" class="small-btn">+ Kategori</button>
+      </div>
+    </div>
+
+    <!-- Tabs: History / Monthly -->
+    <div class="card transactions-card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="history">Riwayat</button>
+        <button class="tab-btn" data-tab="monthly">Bulanan</button>
+      </div>
+
+      <!-- History Tab -->
+      <div id="tab-history">
+        <div class="tx-header">
+          <div class="sort-controls">
+            <select id="sort-by">
+              <option value="newest">Terbaru</option>
+              <option value="oldest">Terlama</option>
+              <option value="highest">Tertinggi</option>
+              <option value="lowest">Terendah</option>
+              <option value="category">Kategori A-Z</option>
+            </select>
+            <select id="filter-category">
+              <option value="all">Semua</option>
+            </select>
+          </div>
+        </div>
+        <ul id="transaction-list"></ul>
+        <p id="empty-msg" class="empty-msg">Belum ada transaksi.</p>
+      </div>
+
+      <!-- Monthly Tab -->
+      <div id="tab-monthly" style="display:none">
+        <div id="monthly-summary"></div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="card chart-card">
+      <h3>Pengeluaran per Kategori</h3>
+      <div class="chart-wrapper">
+        <canvas id="chart"></canvas>
+      </div>
+      <div id="legend" class="legend"></div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
